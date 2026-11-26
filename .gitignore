@@ -1,0 +1,7 @@
+data/
+.venv*/
+__pycache__/
+serving/endpoint.json
+tools/.pod_lock
+tools/.pod_reservations.json
+tools/.image_lock

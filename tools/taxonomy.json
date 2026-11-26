@@ -1,0 +1,1332 @@
+{
+ "version": "v1",
+ "created": "2026-11-07",
+ "purpose": "Common label space for the S1 judge over the skill pool and reference skills (SkillsBench, Skill-Use, PawBench); DESIGN.md 4.3.",
+ "label_schema": {
+  "domain": "exactly one domain id",
+  "domain_secondary": "optional second domain id for true hybrids, else null",
+  "skill_type": "list of 1-2 skill_type ids, primary first",
+  "occupations": "list of 1-3 occupation ids (skill side), ordered by fit; may include general-public"
+ },
+ "domains": [
+  {
+   "id": "software-engineering",
+   "name": "Software Engineering (general)",
+   "definition": "Skills whose core expertise is writing, reviewing, restructuring, testing, building or debugging program code, when the work is not specifically about web/mobile UI, server/database back ends, infrastructure operations or ML/LLM systems. Covers language- and framework-agnostic engineering practice: code style and review, architecture and design patterns, refactoring, testing/TDD, build systems and dependency repair, version control workflows, CLI tools, code translation and migration, performance profiling, concurrency, embedded/firmware code and game programming. Ask: would you hire a general software engineer, and is the code itself the product?",
+   "includes": [
+    "code review checklists and anti-pattern guides (Python, Go, C++, Rust ...)",
+    "architecture / DDD / hexagonal / clean-architecture rules",
+    "test-driven development, unit-test frameworks (pytest, xunit, minitest)",
+    "git / worktree / PR / changelog / release workflows",
+    "build repair, dependency upgrades, language migration (e.g. javax->jakarta, Python->Scala)",
+    "CLI tool or library usage for general programming; parsers; performance and concurrency debugging",
+    "game engine programming (Unity, Godot, Roblox Luau), embedded C / RTOS code",
+    "smart-contract programming (code-centric)"
+   ],
+   "excludes": [
+    "web/mobile UI, components, styling, UI performance -> frontend-mobile-development",
+    "REST/GraphQL servers, ORMs, SQL, ETL/data pipelines -> backend-database-development",
+    "CI/CD, containers, Kubernetes, cloud, networking -> devops-infrastructure",
+    "ML training, LLM/agent application code, notebooks -> data-science-ai",
+    "vulnerability analysis / exploit / secure config -> cybersecurity",
+    "code whose correctness hinges on science/physics/math semantics -> that domain (Rule F)",
+    "writing prose documentation (READMEs, docstrings, tutorials) where code is unchanged -> content-writing-documentation"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "software-engineering (default; see task-level exceptions)"
+    ],
+    "skill_use": [
+     "Software Architecture & Code Quality"
+    ],
+    "pawbench": [
+     "Software_Engineering/Code",
+     "Software_Engineering/GitHub"
+    ]
+   }
+  },
+  {
+   "id": "frontend-mobile-development",
+   "name": "Frontend & Mobile Development",
+   "definition": "Skills for building user-facing client software: web front ends (HTML/CSS/JS/TS, React, Vue, Svelte, Angular, Tailwind, component libraries), browser-side visualization and animation code, mobile and desktop apps (iOS/SwiftUI, Android/Compose, React Native, Flutter, Electron), browser extensions, and UI/UX implementation rules (design systems, accessibility, platform design guidelines, app-store review rules). The expertise is how the client UI is structured, rendered and behaves.",
+   "includes": [
+    "React/Next.js/Vue patterns, state management, routing",
+    "CSS/Tailwind/animation libraries (GSAP), WebGL/Three.js scene code in an app",
+    "SwiftUI / Jetpack Compose / Material / Apple HIG guidelines, app-store submission rules",
+    "front-end performance and visual-stability debugging, web accessibility (WCAG) implementation",
+    "D3/ECharts/chart components embedded in web UIs"
+   ],
+   "excludes": [
+    "server APIs and databases behind the UI -> backend-database-development",
+    "standalone graphics/video/3D asset production -> media-content-production",
+    "generic notebook/report plots without app code -> data-science-ai"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "software-engineering (subcategory data-visualization-frontend, performance-optimization of React/visual stability)"
+    ],
+    "skill_use": [
+     "Frontend & Mobile Development"
+    ],
+    "pawbench": []
+   }
+  },
+  {
+   "id": "backend-database-development",
+   "name": "Backend, Database & Data Engineering",
+   "definition": "Skills for server-side application code and data storage/movement: web/API frameworks (Django, NestJS, FastAPI, Spring, Express), API design, authentication flows as application code, ORMs and schema design, SQL and query optimization, database administration, message queues, caching, and data-engineering pipelines (ETL, Airflow, dbt, Spark, Flink, streaming). The expertise is how services and data stores are built and queried.",
+   "includes": [
+    "Django/NestJS/Spring/FastAPI conventions, REST/GraphQL API design",
+    "Drizzle/Prisma/SQLAlchemy ORM schema style, migrations",
+    "SQL tuning, Postgres/SQLite/MySQL/MongoDB/Redis usage, data profiling of tables",
+    "Airflow/dbt/Spark/Flink/Kafka pipelines, batch jobs",
+    "backend SDK integrations (payments, messaging APIs) as server code"
+   ],
+   "excludes": [
+    "deploying/operating the servers (Docker, k8s, cloud, monitoring) -> devops-infrastructure",
+    "statistical analysis or ML on the extracted data -> data-science-ai (or the substantive domain)",
+    "API security hardening and vulnerability review -> cybersecurity"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "software-engineering (subcategory implementation: streaming query e.g. flink-query)"
+    ],
+    "skill_use": [
+     "Database & Backend Development"
+    ],
+    "pawbench": [
+     "Software_Engineering/Database"
+    ]
+   }
+  },
+  {
+   "id": "devops-infrastructure",
+   "name": "DevOps, Cloud & Infrastructure",
+   "definition": "Skills for operating and automating computing infrastructure: CI/CD pipelines, containers and orchestration (Docker, Kubernetes, Helm), cloud services (AWS, GCP, Azure, Cloudflare, Vercel), infrastructure-as-code (Terraform, CloudFormation), networking (DNS, BGP, CIDR, load balancers), observability (logging, metrics, tracing, alerting), SRE/incident runbooks, OS/shell administration, job scheduling (cron) and cluster/resource scheduling. The expertise is how systems are deployed, configured, connected and kept running.",
+   "includes": [
+    "Dockerfile/compose patterns, k8s manifests and policies (non-security focus)",
+    "GitHub Actions / GitLab CI recipes, release automation",
+    "Terraform/CloudFormation modules, cloud CLI workflows",
+    "network routing/BGP diagnosis, IP planning",
+    "OpenTelemetry/Prometheus/Grafana, on-call runbooks, cron/automation scripts"
+   ],
+   "excludes": [
+    "application code running inside the containers -> software/frontend/backend domains",
+    "hardening, vulnerability scanning, security policy enforcement as the goal -> cybersecurity",
+    "LLM serving/inference performance where ML semantics dominate -> data-science-ai"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "software-engineering (subcategories network-engineering, cloud-resource-scheduling)"
+    ],
+    "skill_use": [
+     "DevOps & Infrastructure"
+    ],
+    "pawbench": [
+     "Software_Engineering/DevOps",
+     "Automation_Platform/Scheduling (cron-style automation)"
+    ]
+   }
+  },
+  {
+   "id": "data-science-ai",
+   "name": "Data Science, ML & AI Applications",
+   "definition": "Skills where data-analysis, statistical, machine-learning or LLM-application methodology is itself the expertise and no substantive application domain (finance, science, health, industry, marketing) dominates. Covers exploratory data analysis, statistics and hypothesis testing, data visualization with analysis libraries (pandas, matplotlib, seaborn, plotly), notebooks, dataset cleaning in general, ML model training/evaluation/implementation (PyTorch, JAX, scikit-learn, Hugging Face), LLM/agent application building (AI SDKs, prompt pipelines, RAG, MCP servers/tools for agents, model serving), and evaluation of AI models. Apply Rule B: if the same analysis needs domain knowledge (e.g. SEC filings, seismic data), choose that domain instead.",
+   "includes": [
+    "EDA, statistical testing, regression and generic time-series analysis",
+    "pandas/polars data wrangling, chart generation for reports",
+    "model implementation from papers, fine-tuning/RL training (TRL, GRPO), ML debugging",
+    "Vercel AI SDK, LangChain, Modal, MCP server/tool construction, prompt engineering procedures",
+    "LLM evaluation harnesses, embedding/vector-search pipelines"
+   ],
+   "excludes": [
+    "finance/science/health/industrial analyses where the domain procedure is load-bearing -> that domain",
+    "pure mathematical optimization / proofs -> mathematics-or-formal-reasoning",
+    "spreadsheet/BI reporting for office workers (pivot tables, Excel formulas) -> office-productivity",
+    "skills that only tell an agent how to behave (memory, persona, self-reflection) -> other (likely filtered as meta_agent)"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "software-engineering (subcategories ml-model-implementation, paper-to-code-reproduction, debugging of ML training, library-api-usage of JAX)"
+    ],
+    "skill_use": [
+     "Data Science & AI (non-science, non-OR skills; the bucket also contains quantum, bio, routing and control skills that map to natural-science / mathematics / industrial)"
+    ],
+    "pawbench": [
+     "Data_Analytics/*",
+     "Automation_Platform/Agent",
+     "Automation_Platform/Skill"
+    ]
+   }
+  },
+  {
+   "id": "cybersecurity",
+   "name": "Cybersecurity",
+   "definition": "Skills requiring security-specific procedural knowledge: vulnerability analysis and patching, threat modeling, secure coding and API security review, penetration-testing methodology, fuzzing, malware and binary analysis, intrusion detection (IDS rules, packet/log analysis), incident response, secrets management, identity/access control, and security-policy enforcement on infrastructure (e.g. Kubernetes security policies, SAST/SARIF triage). The decision question: is a security specialist needed to judge the result?",
+   "includes": [
+    "CVE triage and patching, dependency vulnerability audits",
+    "Suricata/Snort/YARA/Sigma rules, pcap analysis",
+    "OWASP API security checklists, auth/crypto misuse review",
+    "k8s security policies (PSP/OPA/Kyverno), cloud security posture",
+    "fuzzing harness setup (AFL, libFuzzer, syzkaller)",
+    "security incident response playbooks"
+   ],
+   "excludes": [
+    "generic build failure in a security tool -> software-engineering",
+    "regulatory/legal compliance without technical security controls (GDPR text, contracts) -> legal-compliance",
+    "generic log parsing without security semantics -> devops-infrastructure or data-science-ai"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "cybersecurity"
+    ],
+    "skill_use": [
+     "Security & Compliance (technical security skills; legal-guardrail skills map to legal-compliance)"
+    ],
+    "pawbench": [
+     "Safety_Alignment/* (agent-safety tasks, not a skill domain; label by the skill actually used)"
+    ]
+   }
+  },
+  {
+   "id": "office-productivity",
+   "name": "Office Documents & Productivity",
+   "definition": "Skills for general knowledge-work artifacts and personal/team productivity where shallow domain knowledge suffices: creating, editing, converting and extracting from office files (DOCX, XLSX, PPTX, PDF, Markdown, CSV used as office data), spreadsheet formulas and pivots, forms, OCR of receipts and forms, file organization, email, calendar and scheduling, meeting notes, note-taking apps (Notion, Obsidian), task/to-do management and office automation. Apply Rule A and H: a PDF of SEC filings is finance; a court form is legal; a lab report is science.",
+   "includes": [
+    "docx/pptx/xlsx/pdf libraries and CLIs (python-docx, openpyxl, pdftk, pdfplumber)",
+    "official/corporate document formatting standards (e.g. gongwen format, letter templates)",
+    "spreadsheet pivot/report generation, Excel-table-to-PPT, PDF diffing",
+    "email triage and drafting workflows, calendar scheduling, meeting minutes",
+    "Notion/Obsidian/Todoist workflows, file renaming/organizing"
+   ],
+   "excludes": [
+    "contracts, legal forms, regulatory text -> legal-compliance",
+    "financial statements / accounting in spreadsheets -> finance-economics",
+    "long-form articles, docs, creative prose -> content-writing-documentation",
+    "print/e-book publishing, video/image production -> media-content-production",
+    "academic bibliography/citation conventions -> education-academic"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "office-white-collar (default; legal and academic subcategories move out)"
+    ],
+    "skill_use": [
+     "File & Document Processing"
+    ],
+    "pawbench": [
+     "Office_Productivity/*",
+     "Information_Retrieval/Knowledge_Base"
+    ]
+   }
+  },
+  {
+   "id": "content-writing-documentation",
+   "name": "Content Writing & Documentation",
+   "definition": "Skills whose deliverable is prose for human readers and whose expertise is writing craft or documentation conventions: technical documentation (READMEs, API docs, docstrings, tutorials, concept docs), editorial workflows and style guides, copy-editing, de-AI/humanizing text, translation and localization, journalism, blogging, and creative writing (fiction, worldbuilding/lore, scripts, screenplays). Choose this when the main question is 'is the text well written and following the writing convention', not 'is the domain content correct'.",
+   "includes": [
+    "docs-writer/style guides, docstring conventions (e.g. PyTorch docstring style)",
+    "editorial chief workflows, avoid-AI-writing/humanizer rules",
+    "story/lore packs, short-story critique, screenwriting formats",
+    "translation and localization procedures, technical-writing standards"
+   ],
+   "excludes": [
+    "marketing/advertising/sales copy and social posts for promotion -> marketing-sales",
+    "academic papers, theses, grant proposals -> education-academic (or the scientific domain if science content dominates)",
+    "contract drafting -> legal-compliance",
+    "office letters/forms with fixed templates -> office-productivity"
+   ],
+   "maps_from": {
+    "skillsbench": [],
+    "skill_use": [
+     "Content Writing & Documentation"
+    ],
+    "pawbench": [
+     "Content_Creation/Writing"
+    ]
+   }
+  },
+  {
+   "id": "media-content-production",
+   "name": "Media, Design & Content Production",
+   "definition": "Skills where the core output is a media artifact or its transformation: video editing, dubbing and subtitles, audio processing and speech (TTS/ASR, diarization), image editing and generation, graphic and brand-visual design, illustration, 3D models/scenes and their formats, animation and motion graphics, podcast/streaming production, e-book and print publishing, game art and game design documents, and content extraction from media (frames, OCR of video/books for republication). The expertise is media formats, pipelines (ffmpeg, Blender, ImageMagick) and visual/audio craft.",
+   "includes": [
+    "ffmpeg/moviepy video pipelines, silence/filler removal, video indexing",
+    "TTS audiobook generation, subtitle/caption formats (SRT, VTT)",
+    "image generation prompting procedures, photo editing, infographics, SVG/icon design",
+    "Blender/Three.js/OBJ/GLTF 3D content conversion",
+    "short-video scripts and storyboards as production plans"
+   ],
+   "excludes": [
+    "UI component and app styling code -> frontend-mobile-development",
+    "robot/vehicle perception and control -> industrial-physical-systems",
+    "scientific image analysis where interpretation dominates -> natural-science / healthcare-medicine",
+    "office-document OCR (receipts, invoices, forms) -> office-productivity",
+    "social-media posting strategy and ad creatives for campaigns -> marketing-sales"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "media-content-production"
+    ],
+    "skill_use": [],
+    "pawbench": [
+     "Content_Creation/Design",
+     "Content_Creation/Video_Audio"
+    ]
+   }
+  },
+  {
+   "id": "business-operations",
+   "name": "Business Operations & Management",
+   "definition": "Skills for running organizations and their processes: strategy and business analysis, project and product management (roadmaps, PRDs, agile/scrum, RAID logs), operations and process design (BPMN), HR and recruiting, payroll processing as an HR process, procurement and supply chain, logistics operations, e-commerce store operations, customer support, real-estate and franchise operations, startup planning, consulting frameworks, non-profit and public-administration processes.",
+   "includes": [
+    "startup business analysis, OKRs, competitive analysis frameworks",
+    "PRD/user-story writing, sprint planning, stakeholder reports",
+    "hiring pipelines, job descriptions, performance reviews, payroll data audits",
+    "supplier sourcing, inventory and order operations, customer-support macros"
+   ],
+   "excludes": [
+    "financial statements, valuation, accounting, tax, investment -> finance-economics",
+    "marketing campaigns, SEO, ads, sales outreach -> marketing-sales",
+    "legal contracts and regulatory compliance -> legal-compliance",
+    "routing/scheduling solved as formal optimization -> mathematics-or-formal-reasoning"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "office-white-collar (subcategory business-reporting only when management/process content dominates)"
+    ],
+    "skill_use": [
+     "Business & Operations"
+    ],
+    "pawbench": [
+     "Information_Retrieval/Market (market research)",
+     "Office_Productivity/Expense"
+    ]
+   }
+  },
+  {
+   "id": "marketing-sales",
+   "name": "Marketing, Sales & Communications",
+   "definition": "Skills for attracting and converting customers and managing public communication: marketing strategy, brand voice and positioning, SEO/GEO, content marketing, advertising creatives and A/B tests, social-media content and growth, email/lifecycle campaigns, conversion-rate optimization, market research for go-to-market, PR, sales prospecting, proposals/RFP responses, pricing and offers, and CRM workflows.",
+   "includes": [
+    "SEO audits, keyword research, landing-page CRO",
+    "ad creative test plans, TikTok/LinkedIn/X post generators",
+    "ICP/persona builders, brand-naming and messaging frameworks",
+    "sales proposals, outreach sequences, CRM pipeline hygiene"
+   ],
+   "excludes": [
+    "general prose or creative writing -> content-writing-documentation",
+    "producing the video/image asset itself -> media-content-production",
+    "revenue modeling / financial projections -> finance-economics"
+   ],
+   "maps_from": {
+    "skillsbench": [],
+    "skill_use": [
+     "Business & Operations (marketing-oriented skills, if any)"
+    ],
+    "pawbench": [
+     "Content_Creation/Social_Media"
+    ]
+   }
+  },
+  {
+   "id": "finance-economics",
+   "name": "Finance & Economics",
+   "definition": "Skills requiring accounting, financial-reporting, investment, trading, banking, insurance/actuarial, tax, valuation, fraud-detection, personal-finance or macro/micro-economic procedures. Includes financial modeling in spreadsheets, SEC filing analysis, invoices and bookkeeping, reserves and risk calculations, crypto/DeFi trading and treasury, real-estate appraisal, and economic time-series methods (detrending, national accounts).",
+   "includes": [
+    "SEC 10-K/10-Q analysis, financial statement QA, DCF/valuation",
+    "bookkeeping, invoice processing with fraud checks, tax preparation rules",
+    "portfolio/risk metrics, quant trading backtests, crypto payment comparisons",
+    "insurance loss-reserving, actuarial triangles, commercial appraisal",
+    "macro shock analysis, GDP/trade-weighted calculations, HP filtering"
+   ],
+   "excludes": [
+    "generic spreadsheet formatting with dollar amounts -> office-productivity",
+    "payment API integration code -> backend-database-development",
+    "generic time-series statistics without economic semantics -> data-science-ai"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "finance-economics"
+    ],
+    "skill_use": [
+     "Business & Operations (financial-projection / payroll-audit style skills may land here)"
+    ],
+    "pawbench": [
+     "Finance_Investment/*"
+    ]
+   }
+  },
+  {
+   "id": "legal-compliance",
+   "name": "Legal & Regulatory Compliance",
+   "definition": "Skills requiring legal or regulatory procedure: contract drafting and review (NDA playbooks, clause checklists), legal research and citation, court and government forms, intellectual property, privacy and data-protection law (GDPR, HIPAA as legal obligations), regulatory compliance in specific industries (food, finance, healthcare licensing), corporate governance and policy guardrails. Choose this when a lawyer or compliance officer would be hired.",
+   "includes": [
+    "NDA/contract review playbooks, redlining rules",
+    "court form filling, legal citation formats",
+    "GDPR/CCPA compliance checklists, enterprise legal guardrails",
+    "industry-specific regulatory compliance procedures"
+   ],
+   "excludes": [
+    "technical security controls and audits -> cybersecurity",
+    "tax computation -> finance-economics",
+    "generic office form filling without legal semantics -> office-productivity"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "office-white-collar (subcategories contract-review, legal-form-filling)"
+    ],
+    "skill_use": [
+     "Security & Compliance (legal-guardrail skills)"
+    ],
+    "pawbench": [
+     "Legal/Contract"
+    ]
+   }
+  },
+  {
+   "id": "natural-science",
+   "name": "Natural Science",
+   "definition": "Skills requiring domain procedures from the physical, earth, space, chemical, materials or biological sciences: astronomy and astrophysics, seismology and geophysics, hydrology and climate, environmental and earth-observation GIS analysis, chemistry and cheminformatics, crystallography and materials, quantum computing/simulation, physics simulation for research, molecular biology, genomics and bioinformatics (sequence/NGS tools), proteomics, ecology and agronomy. The result must be judged by a scientist of that field.",
+   "includes": [
+    "exoplanet transit / gravitational-wave analysis, seismic phase picking",
+    "RDKit similarity search, Wyckoff positions, pymatgen",
+    "Cirq/Qiskit circuits, quantum numerical simulation",
+    "deepTools/samtools/BLAST pipelines, protein expression analysis",
+    "lake/flood/climate models, scientific GIS"
+   ],
+   "excludes": [
+    "clinical care, patient data, clinical lab results, medical coding -> healthcare-medicine",
+    "pure math/optimization -> mathematics-or-formal-reasoning",
+    "engineering control of physical plants -> industrial-physical-systems",
+    "scientific paper writing conventions without science computation -> education-academic"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "natural-science (except clinical subcategories lab-unit-harmonization, biomedical-analysis -> healthcare-medicine)"
+    ],
+    "skill_use": [
+     "Data Science & AI (science skills such as cirq, deeptools, geospatial-analysis)"
+    ],
+    "pawbench": []
+   }
+  },
+  {
+   "id": "healthcare-medicine",
+   "name": "Healthcare & Medicine",
+   "definition": "Skills requiring clinical or health-care procedure: clinical documentation (SOAP notes, discharge summaries), clinical lab data and unit harmonization, vital-sign and medical signal interpretation, medical coding and billing (ICD, CPT), pharmacology and dosing references, health informatics standards (FHIR, HL7, DICOM handling for clinical use), epidemiology and outbreak investigation, public health, mental-health practice, nursing, dentistry, veterinary medicine, nutrition and fitness programming. Choose this when a clinician or health professional would be hired.",
+   "includes": [
+    "lab-unit harmonization across clinical sites",
+    "radar/ECG vital-sign extraction for patient monitoring",
+    "FHIR resource mapping, ICD-10 coding assistants",
+    "outbreak investigation reports, clinical trial protocol checks",
+    "diet/exercise programming with physiological rules"
+   ],
+   "excludes": [
+    "molecular/genomic research pipelines -> natural-science",
+    "HIPAA as a legal obligation -> legal-compliance",
+    "casual personal wellness tips without clinical procedure -> personal-lifestyle"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "natural-science (subcategories lab-unit-harmonization, biomedical-analysis)"
+    ],
+    "skill_use": [
+     "Data Science & AI (radar-vital-signs, lab-unit-harmonization style skills)"
+    ],
+    "pawbench": []
+   }
+  },
+  {
+   "id": "industrial-physical-systems",
+   "name": "Industrial, Engineering & Physical Systems",
+   "definition": "Skills requiring engineering procedures over physical or industrial systems: power grids and electricity markets, energy systems, manufacturing operations and quality control, equipment maintenance, PLC/industrial automation, robotics, drones and vehicle control, control-system design (PID, MPC, LQR), HVAC/building systems, CAD/CAM and 3D-printing, civil/structural/architectural design rules, electronics and PCB design, mechanical/aerospace/automotive engineering, and physical simulation of engineered systems.",
+   "includes": [
+    "power flow / unit commitment / dispatch / LMP pricing",
+    "manufacturing defect codebooks, reflow-profile compliance, FJSP scheduling with plant constraints",
+    "PID/MPC tuning, state-space linearization, vehicle dynamics, drone planning",
+    "IEC 61131 PLC code, CAD/DXF plan repair against building codes (ADA)",
+    "mesh-based mass/volume calculations for manufacturing"
+   ],
+   "excludes": [
+    "generic optimization with no physical semantics -> mathematics-or-formal-reasoning",
+    "generic video object counting -> media-content-production",
+    "software bugs in an industrial integration where physics is incidental -> software-engineering",
+    "research-grade physics/chemistry -> natural-science"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "industrial-physical-systems"
+    ],
+    "skill_use": [
+     "Data Science & AI (position-controller-trajectory-planner style skills)"
+    ],
+    "pawbench": [
+     "Manufacturing_Engineering/*"
+    ]
+   }
+  },
+  {
+   "id": "mathematics-or-formal-reasoning",
+   "name": "Mathematics, Operations Research & Formal Reasoning",
+   "definition": "Skills where rigorous mathematics is the procedural core regardless of application: formal proofs (Lean, Coq, Isabelle), symbolic computation, mathematical programming (LP/MIP/MINLP/CP with solvers such as OR-Tools, Gurobi, HiGHS), solution auditing, vehicle routing and combinatorial optimization, constraint satisfaction, PDDL/classical planning, model checking and formal verification, and numerical methods taught as mathematics.",
+   "includes": [
+    "MILP solver workflows and solution audits, OR-Tools routing models",
+    "Lean 4 proof tactics, SMT/model checking",
+    "PDDL domain/problem authoring, exam timetabling, itinerary CSPs"
+   ],
+   "excludes": [
+    "optimization under power/manufacturing/vehicle physics -> industrial-physical-systems",
+    "statistics and ML -> data-science-ai",
+    "school-level math tutoring content -> education-academic"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "mathematics-or-formal-reasoning"
+    ],
+    "skill_use": [
+     "Data Science & AI (milp-solver-workflow, mip-solver-and-solution-audit, ortools-routing-modeling)"
+    ],
+    "pawbench": []
+   }
+  },
+  {
+   "id": "education-academic",
+   "name": "Education & Academic Research",
+   "definition": "Skills for teaching, learning and scholarly work: lesson and curriculum design, assessment and grading rubrics, tutoring and study aids, language learning, academic writing conventions (papers, theses, abstracts, grant proposals), literature review and citation/bibliography management, peer review, research-methods and survey design in the social sciences and humanities, and library or archival practice. Choose this when the convention being enforced comes from education or academia rather than from a specific science.",
+   "includes": [
+    "citation checking, BibTeX hygiene, reference formatting",
+    "paper-to-slides for journal club, conference abstract adaptation",
+    "quiz/rubric generation, lesson plans, flashcards",
+    "social-science survey and qualitative coding procedures"
+   ],
+   "excludes": [
+    "computing scientific results -> natural-science",
+    "generic slide/document editing -> office-productivity"
+   ],
+   "maps_from": {
+    "skillsbench": [
+     "office-white-collar (subcategory academic-bibliography-verification)"
+    ],
+    "skill_use": [],
+    "pawbench": [
+     "Information_Retrieval/Academic"
+    ]
+   }
+  },
+  {
+   "id": "personal-lifestyle",
+   "name": "Personal Life & Lifestyle",
+   "definition": "Skills used for personal, household or leisure purposes rather than an occupation: travel and trip planning, cooking and recipes, home and garden care, hobbies (games, music practice, crafts, sports fans' stats), personal health habits and journaling, shopping and consumer decisions, family organization, astrology/tarot/religious practice, and personal knowledge or memory aids. Use only when no professional domain above fits.",
+   "includes": [
+    "trip itinerary builders, recipe scaling, houseplant watering schedules",
+    "fantasy-sports / football data for fans, game walkthrough helpers",
+    "personal journaling, habit trackers, gift planners"
+   ],
+   "excludes": [
+    "personal budgeting/investing -> finance-economics",
+    "clinical diet or rehabilitation plans -> healthcare-medicine",
+    "itinerary search posed as constraint optimization -> mathematics-or-formal-reasoning"
+   ],
+   "maps_from": {
+    "skillsbench": [],
+    "skill_use": [],
+    "pawbench": [
+     "Knowledge/QA (general knowledge)",
+     "Information_Retrieval/Social_Platform"
+    ]
+   }
+  },
+  {
+   "id": "other",
+   "name": "Other / Unclassifiable",
+   "definition": "Use only when the skill fits none of the domains above, or when it has no domain because it only governs the agent itself (persona, memory, self-reflection, generic 'think step by step' rules, skill-authoring meta skills), or its content is too thin to tell. Expect these to be rare among kept skills; S1 quality flags (meta_agent, persona_only, thin) usually remove them.",
+   "includes": [
+    "agent persona/memory/loop-control skills",
+    "skill-authoring and skill-quality meta skills",
+    "empty or placeholder skills"
+   ],
+   "excludes": [
+    "anything that fits a domain above, even weakly"
+   ],
+   "maps_from": {
+    "skillsbench": [],
+    "skill_use": [],
+    "pawbench": [
+     "Safety_Alignment/* (agent-behaviour tasks)"
+    ]
+   }
+  }
+ ],
+ "domain_rules": [
+  "A. Domain beats artifact: classify by the expertise the skill teaches, not by the file type it touches (SEC filings in PDF -> finance-economics).",
+  "B. Domain beats generic data analysis: choose data-science-ai only when no substantive application domain is load-bearing.",
+  "C. Tools and libraries are never domains: classify pandas, Excel, ffmpeg, Docker by what the skill uses them for.",
+  "D. Choose the expert, not the file: 'If I hired a human specialist to apply this skill, what specialist would I hire?'",
+  "E. Software split: UI/client -> frontend-mobile-development; servers/DB/pipelines -> backend-database-development; deploy/operate -> devops-infrastructure; ML/LLM apps -> data-science-ai; everything else code-centric -> software-engineering.",
+  "F. Domain code: if correctness depends on science/physics/math/finance semantics, choose that domain; if the challenge is ordinary programming around domain data, choose the software domain.",
+  "G. PDFs/OCR of administrative artifacts default to office-productivity; media publishing/print/e-book -> media-content-production.",
+  "H. Writing: prose quality/convention -> content-writing-documentation; promotion/persuasion to customers -> marketing-sales; scholarly convention -> education-academic; legal drafting -> legal-compliance.",
+  "I. Clinical vs science: patient/clinical/health-care practice -> healthcare-medicine; research biology/chemistry/earth/physics -> natural-science.",
+  "J. personal-lifestyle and other are last resorts; prefer any professional domain that fits.",
+  "K. Give exactly one primary `domain`; optionally one `domain_secondary` for true hybrids (else null)."
+ ],
+ "domain_design_notes": "Base = SkillsBench 8 categories (kept ids for 7; office-white-collar became office-productivity because legal, academic and business-management content moved out) + Skill-Use 9 domains (its five software buckets are kept because ~45% of the crawled pool is software and SkillsBench's single software-engineering bucket would hide its diversity). Extra domains beyond both benchmarks: marketing-sales, legal-compliance, healthcare-medicine, education-academic, personal-lifestyle (pool rule tags: marketing 676, legal 302, education 144, healthcare 117 skills, plus many personal-use skills) and an `other` bucket for agent-meta/unclassifiable skills that S1 mostly filters out. healthcare-medicine is split from natural-science so health professions (a large persona group) can be matched; the two SkillsBench clinical tasks move with it.",
+ "skill_types": [
+  {
+   "id": "domain-procedure",
+   "name": "Domain procedure",
+   "definition": "Step-by-step professional know-how, rules, conventions, checklists or decision criteria of a field (how an expert in that field does the job), independent of any one tool. Includes style guides and review checklists whose rules are field conventions.",
+   "examples": [
+    "NDA review playbook",
+    "ADA clearance rules for bathroom plans",
+    "power-grid dispatch procedure",
+    "code-review checklist",
+    "SEC filing analysis steps"
+   ]
+  },
+  {
+   "id": "tool-workflow",
+   "name": "Tool workflow",
+   "definition": "How to drive a specific CLI tool, application or service end to end (command sequences, flags, configuration, multi-step operational recipes), e.g. ffmpeg, pdftk, git, kubectl, Suricata, GitHub CLI.",
+   "examples": [
+    "pdftk merge/split/fill recipes",
+    "ffmpeg silence removal pipeline",
+    "git worktree workflow",
+    "fuzzing harness setup with AFL"
+   ]
+  },
+  {
+   "id": "library-api-usage",
+   "name": "Library / API usage",
+   "definition": "How to call a programming library, SDK or web API correctly from code: key classes and functions, parameters, version-specific pitfalls and idioms (e.g. RDKit, python-pptx, Drizzle ORM, Vercel AI SDK, Three.js, Cirq).",
+   "examples": [
+    "python-pptx table insertion",
+    "RDKit fingerprint similarity",
+    "Drizzle ORM schema API",
+    "SwiftUI view APIs"
+   ]
+  },
+  {
+   "id": "file-format-knowledge",
+   "name": "File-format knowledge",
+   "definition": "Structure and rules of a file or data format and how to read/write/validate it: OOXML internals, PDF objects/forms, OBJ/GLTF/DXF, SRT/VTT, syzlang, PDDL files, JSON/YAML schemas, FHIR resources.",
+   "examples": [
+    "DOCX XML tracked changes",
+    "PDF form fields",
+    "OBJ/MTL export",
+    "SRT subtitle timing"
+   ]
+  },
+  {
+   "id": "mathematical-method",
+   "name": "Mathematical method",
+   "definition": "A mathematical, statistical, numerical or optimization technique the skill teaches to apply: formulas, algorithms, model formulations (MILP, MPC, HP filter, Kalman filter, period search, curve fitting).",
+   "examples": [
+    "Box-least-squares period search",
+    "MILP formulation and audit",
+    "LQR design",
+    "HP filter detrending"
+   ]
+  },
+  {
+   "id": "debugging-heuristic",
+   "name": "Debugging heuristic",
+   "definition": "Diagnostic strategies for finding and fixing failures: symptom-to-cause tables, triage order, bisection and logging tactics, known failure patterns of a stack (build errors, performance regressions, CVE root causes, training divergence).",
+   "examples": [
+    "Gradle/Maven build repair playbook",
+    "React re-render profiling",
+    "GRPO training debugging",
+    "CVE root-cause triage"
+   ]
+  },
+  {
+   "id": "evaluation-protocol",
+   "name": "Evaluation protocol",
+   "definition": "Procedures for judging, scoring, testing or auditing outputs: rubrics, acceptance criteria, metric definitions, test plans, compliance checks and QA gates (the skill tells how to decide whether something is good/valid, rather than how to make it).",
+   "examples": [
+    "fuzzing coverage evaluation",
+    "maintenance-guidance compliance scoring",
+    "LLM output quality rubric",
+    "solution audit checklist"
+   ]
+  },
+  {
+   "id": "data-cleaning-procedure",
+   "name": "Data-cleaning procedure",
+   "definition": "Rules for normalizing, deduplicating, reconciling, validating or harmonizing messy data: unit conversion, code normalization, schema mapping, missing-value handling, record matching.",
+   "examples": [
+    "clinical lab unit harmonization",
+    "manufacturing defect-code normalization",
+    "invoice vendor matching",
+    "taxonomy merge"
+   ]
+  }
+ ],
+ "skill_type_rules": [
+  "Multi-label: give 1 or 2 skill_type ids, ordered with the primary (most load-bearing) first. SkillsBench labels 93/94 labelled tasks with exactly 2 types; use 2 only when both are substantial parts of the skill, not by default.",
+  "Classify what the skill TEACHES, not what the task does with it.",
+  "A how-to for a specific library called from code is library-api-usage; for a CLI/app operated by commands is tool-workflow.",
+  "Field conventions/checklists without a specific tool are domain-procedure even when the field is software (e.g. code-review rules).",
+  "If the skill mainly describes a format's structure, choose file-format-knowledge even if it also names a library."
+ ],
+ "occupations": {
+  "scheme": "US SOC 2018 major groups (23), with 13-0000, 15-0000 and 27-0000 split at minor-group level because most skills target those groups; plus non-work persona groups and one skill-only group.",
+  "groups": [
+   {
+    "id": "management",
+    "soc": "11-0000",
+    "name": "Management",
+    "definition": "Executives and managers of organizations, functions or projects (CEOs, operations, marketing, IT, construction, health-service managers)."
+   },
+   {
+    "id": "business-operations-specialists",
+    "soc": "13-1000",
+    "name": "Business operations specialists",
+    "definition": "Analysts and specialists running business processes: HR/recruiting, procurement, logistics, project management, management analysts/consultants, compliance officers, event planners, training specialists."
+   },
+   {
+    "id": "financial-specialists",
+    "soc": "13-2000",
+    "name": "Financial specialists",
+    "definition": "Accountants and auditors, financial and investment analysts, loan officers, tax preparers, budget analysts, appraisers, insurance underwriters."
+   },
+   {
+    "id": "computer-software",
+    "soc": "15-1250 (+15-1255)",
+    "name": "Software and web developers",
+    "definition": "Software developers, programmers, QA testers, web developers and web/digital-interface designers."
+   },
+   {
+    "id": "computer-it-infrastructure-security",
+    "soc": "15-1210/1230/1240/1299",
+    "name": "IT, network, database and security",
+    "definition": "Computer systems and information-security analysts, network/cloud architects and administrators, database administrators, computer user-support specialists, other IT occupations."
+   },
+   {
+    "id": "mathematical-data-science",
+    "soc": "15-2000",
+    "name": "Mathematical science and data science",
+    "definition": "Data scientists, statisticians, operations-research analysts, actuaries, mathematicians."
+   },
+   {
+    "id": "architecture-engineering",
+    "soc": "17-0000",
+    "name": "Architecture and engineering",
+    "definition": "Architects, surveyors, civil/electrical/mechanical/industrial/aerospace and other engineers, drafters and engineering technicians."
+   },
+   {
+    "id": "life-physical-social-science",
+    "soc": "19-0000",
+    "name": "Life, physical and social science",
+    "definition": "Biologists, chemists, physicists, geoscientists, environmental scientists, economists, psychologists, sociologists, urban planners and science technicians."
+   },
+   {
+    "id": "community-social-service",
+    "soc": "21-0000",
+    "name": "Community and social service",
+    "definition": "Counselors, social workers, community health workers, clergy and religious workers."
+   },
+   {
+    "id": "legal",
+    "soc": "23-0000",
+    "name": "Legal",
+    "definition": "Lawyers, judges, paralegals and legal assistants, court and title workers."
+   },
+   {
+    "id": "education-library",
+    "soc": "25-0000",
+    "name": "Educational instruction and library",
+    "definition": "Teachers from preschool to postsecondary, tutors, teaching assistants, librarians, archivists and curators."
+   },
+   {
+    "id": "arts-design",
+    "soc": "27-1000",
+    "name": "Art and design",
+    "definition": "Artists, graphic/industrial/interior/fashion designers, animators, art directors."
+   },
+   {
+    "id": "entertainment-sports",
+    "soc": "27-2000",
+    "name": "Entertainers, performers and sports",
+    "definition": "Actors, producers and directors, athletes, coaches, dancers, musicians."
+   },
+   {
+    "id": "media-communication",
+    "soc": "27-3000/27-4000",
+    "name": "Media and communication",
+    "definition": "Writers, editors, journalists, PR specialists, translators/interpreters, broadcast, sound and video technicians, photographers."
+   },
+   {
+    "id": "healthcare-practitioners",
+    "soc": "29-0000",
+    "name": "Healthcare practitioners and technical",
+    "definition": "Physicians, nurses, pharmacists, therapists, dentists, veterinarians, dietitians, clinical lab technologists, EMTs and health technicians."
+   },
+   {
+    "id": "healthcare-support",
+    "soc": "31-0000",
+    "name": "Healthcare support",
+    "definition": "Nursing and home health aides, medical assistants, physical-therapy aides, pharmacy aides, veterinary assistants."
+   },
+   {
+    "id": "protective-service",
+    "soc": "33-0000",
+    "name": "Protective service",
+    "definition": "Police, firefighters, security guards, correctional officers, detectives."
+   },
+   {
+    "id": "food-preparation-serving",
+    "soc": "35-0000",
+    "name": "Food preparation and serving",
+    "definition": "Chefs and cooks, food-service supervisors, waiters, bartenders, fast-food workers."
+   },
+   {
+    "id": "building-grounds-maintenance",
+    "soc": "37-0000",
+    "name": "Building and grounds cleaning and maintenance",
+    "definition": "Janitors, housekeepers, landscapers, pest-control workers."
+   },
+   {
+    "id": "personal-care-service",
+    "soc": "39-0000",
+    "name": "Personal care and service",
+    "definition": "Childcare workers, hairdressers, fitness trainers, personal-care aides, tour guides, funeral workers."
+   },
+   {
+    "id": "sales",
+    "soc": "41-0000",
+    "name": "Sales and related",
+    "definition": "Retail salespersons and cashiers, sales representatives, real-estate and insurance agents, sales supervisors."
+   },
+   {
+    "id": "office-administrative-support",
+    "soc": "43-0000",
+    "name": "Office and administrative support",
+    "definition": "Secretaries and administrative assistants, clerks (bookkeeping, billing, data entry), customer-service representatives, dispatchers."
+   },
+   {
+    "id": "farming-fishing-forestry",
+    "soc": "45-0000",
+    "name": "Farming, fishing and forestry",
+    "definition": "Agricultural workers, graders and sorters, fishers, logging workers."
+   },
+   {
+    "id": "construction-extraction",
+    "soc": "47-0000",
+    "name": "Construction and extraction",
+    "definition": "Carpenters, electricians, plumbers, construction laborers and supervisors, mining and oil-gas workers."
+   },
+   {
+    "id": "installation-maintenance-repair",
+    "soc": "49-0000",
+    "name": "Installation, maintenance and repair",
+    "definition": "Automotive and aircraft mechanics, HVAC and industrial machinery mechanics, electrical/electronics repairers, maintenance workers."
+   },
+   {
+    "id": "production",
+    "soc": "51-0000",
+    "name": "Production",
+    "definition": "Assemblers, machinists, welders, food-processing and printing workers, plant operators, inspectors."
+   },
+   {
+    "id": "transportation-material-moving",
+    "soc": "53-0000",
+    "name": "Transportation and material moving",
+    "definition": "Drivers, pilots, ship crews, freight and stock movers, logistics floor workers."
+   },
+   {
+    "id": "military",
+    "soc": "55-0000",
+    "name": "Military specific",
+    "definition": "Armed forces officers and enlisted personnel."
+   }
+  ],
+  "persona_only_groups": [
+   {
+    "id": "student",
+    "definition": "Persona is primarily a student (not in the occupation list). Matches education-academic and general-public skills."
+   },
+   {
+    "id": "retired",
+    "definition": "Persona is retired. Matches general-public skills and skills tied to their former field if stated."
+   },
+   {
+    "id": "not-in-labor-force",
+    "definition": "Homemaker, unemployed, disabled or otherwise not working. Matches general-public skills."
+   }
+  ],
+  "skill_only_groups": [
+   {
+    "id": "general-public",
+    "definition": "Skill-side only: the typical user is anyone in personal/household life (travel, cooking, personal finance, hobbies). Not a persona occupation."
+   }
+  ],
+  "rules": [
+   "For a skill, give 1-3 occupation ids ordered by fit: the occupations whose members would plausibly use this skill in their own work.",
+   "Use `general-public` (alone or with others) when ordinary people would use the skill for personal purposes.",
+   "Do not use the persona non-work groups (student, retired, not-in-labor-force) for skills; they exist only on the persona side.",
+   "Pick the most specific group (e.g. a pandas plotting skill -> mathematical-data-science, computer-software; a GDPR checklist -> legal, business-operations-specialists)."
+  ]
+ },
+ "baseline": {
+  "skillsbench": {
+   "source": "eval/skillsbench/{tasks,tasks-extra}/*/task.md frontmatter metadata",
+   "n_tasks": 101,
+   "n_tasks_by_split": {
+    "tasks": 87,
+    "tasks-extra": 14
+   },
+   "category_counts": {
+    "software-engineering": 21,
+    "office-white-collar": 17,
+    "natural-science": 15,
+    "industrial-physical-systems": 14,
+    "media-content-production": 10,
+    "finance-economics": 9,
+    "mathematics-or-formal-reasoning": 8,
+    "cybersecurity": 7
+   },
+   "category_counts_by_split": {
+    "tasks": {
+     "software-engineering": 16,
+     "industrial-physical-systems": 14,
+     "office-white-collar": 14,
+     "natural-science": 14,
+     "finance-economics": 9,
+     "mathematics-or-formal-reasoning": 8,
+     "cybersecurity": 7,
+     "media-content-production": 5
+    },
+    "tasks-extra": {
+     "software-engineering": 5,
+     "media-content-production": 5,
+     "office-white-collar": 3,
+     "natural-science": 1
+    }
+   },
+   "skill_type_counts_multilabel": {
+    "domain-procedure": 62,
+    "library-api-usage": 36,
+    "mathematical-method": 30,
+    "tool-workflow": 24,
+    "file-format-knowledge": 17,
+    "debugging-heuristic": 8,
+    "data-cleaning-procedure": 7,
+    "evaluation-protocol": 3
+   },
+   "skill_type_counts_primary": {
+    "domain-procedure": 38,
+    "library-api-usage": 19,
+    "mathematical-method": 10,
+    "tool-workflow": 10,
+    "file-format-knowledge": 9,
+    "debugging-heuristic": 5,
+    "data-cleaning-procedure": 3
+   },
+   "n_skill_types_per_task": {
+    "0": 7,
+    "1": 1,
+    "2": 93
+   },
+   "tasks_without_skill_type": [
+    "cobol-gl-batch-reconcile",
+    "diff-transformer_impl",
+    "gpu-cluster-online-scheduling",
+    "mhc-layer-impl",
+    "nda-playbook-review",
+    "scheduling-email-assistant",
+    "speaker-diarization-subtitles"
+   ],
+   "unified_domain_counts": {
+    "industrial-physical-systems": 14,
+    "office-productivity": 14,
+    "natural-science": 13,
+    "software-engineering": 11,
+    "media-content-production": 10,
+    "finance-economics": 9,
+    "mathematics-or-formal-reasoning": 8,
+    "cybersecurity": 7,
+    "data-science-ai": 4,
+    "frontend-mobile-development": 3,
+    "devops-infrastructure": 2,
+    "legal-compliance": 2,
+    "healthcare-medicine": 2,
+    "education-academic": 1,
+    "backend-database-development": 1
+   },
+   "category_to_unified_default": {
+    "software-engineering": "software-engineering",
+    "cybersecurity": "cybersecurity",
+    "natural-science": "natural-science",
+    "finance-economics": "finance-economics",
+    "office-white-collar": "office-productivity",
+    "media-content-production": "media-content-production",
+    "industrial-physical-systems": "industrial-physical-systems",
+    "mathematics-or-formal-reasoning": "mathematics-or-formal-reasoning"
+   },
+   "subcategory_overrides": {
+    "software-engineering/network-engineering": "devops-infrastructure",
+    "software-engineering/cloud-resource-scheduling": "devops-infrastructure",
+    "software-engineering/ml-model-implementation": "data-science-ai",
+    "software-engineering/paper-to-code-reproduction": "data-science-ai",
+    "software-engineering/debugging": "data-science-ai",
+    "software-engineering/data-visualization-frontend": "frontend-mobile-development",
+    "software-engineering/implementation": "backend-database-development",
+    "office-white-collar/contract-review": "legal-compliance",
+    "office-white-collar/legal-form-filling": "legal-compliance",
+    "office-white-collar/academic-bibliography-verification": "education-academic",
+    "natural-science/lab-unit-harmonization": "healthcare-medicine",
+    "natural-science/biomedical-analysis": "healthcare-medicine"
+   },
+   "task_overrides": {
+    "react-performance-debugging": "frontend-mobile-development",
+    "fix-visual-stability": "frontend-mobile-development"
+   },
+   "task_unified": {
+    "3d-scan-calc": "industrial-physical-systems",
+    "ada-bathroom-plan-repair": "industrial-physical-systems",
+    "adaptive-cruise-control": "industrial-physical-systems",
+    "azure-bgp-oscillation-route-leak": "devops-infrastructure",
+    "bike-rebalance": "mathematics-or-formal-reasoning",
+    "citation-check": "education-academic",
+    "civ6-adjacency-optimizer": "mathematics-or-formal-reasoning",
+    "court-form-filling": "legal-compliance",
+    "crystallographic-wyckoff-position-analysis": "natural-science",
+    "dapt-intrusion-detection": "cybersecurity",
+    "data-to-d3": "frontend-mobile-development",
+    "debug-trl-grpo": "data-science-ai",
+    "dialogue-parser": "software-engineering",
+    "drone-planning-control": "industrial-physical-systems",
+    "dynamic-object-aware-egomotion": "industrial-physical-systems",
+    "earthquake-phase-association": "natural-science",
+    "earthquake-plate-calculation": "natural-science",
+    "econ-detrending-correlation": "finance-economics",
+    "edit-pdf": "office-productivity",
+    "energy-ac-optimal-power-flow": "industrial-physical-systems",
+    "energy-market-pricing": "industrial-physical-systems",
+    "energy-unit-commitment": "industrial-physical-systems",
+    "enterprise-information-search": "office-productivity",
+    "exam-block-sequencing": "mathematics-or-formal-reasoning",
+    "exceltable-in-ppt": "office-productivity",
+    "exoplanet-detection-period": "natural-science",
+    "financial-modeling-qa": "finance-economics",
+    "fix-build-agentops": "software-engineering",
+    "fix-build-google-auto": "software-engineering",
+    "fix-druid-loophole-cve": "cybersecurity",
+    "fix-erlang-ssh-cve": "cybersecurity",
+    "fix-visual-stability": "frontend-mobile-development",
+    "flink-query": "backend-database-development",
+    "flood-risk-analysis": "natural-science",
+    "glm-lake-mendota": "natural-science",
+    "gravitational-wave-detection": "natural-science",
+    "grid-dispatch-operator": "industrial-physical-systems",
+    "hvac-control": "industrial-physical-systems",
+    "invoice-fraud-detection": "finance-economics",
+    "jax-computing-basics": "software-engineering",
+    "jpg-ocr-stat": "office-productivity",
+    "lab-unit-harmonization": "healthcare-medicine",
+    "lake-warming-attribution": "natural-science",
+    "latex-formula-extraction": "office-productivity",
+    "lean4-proof": "mathematics-or-formal-reasoning",
+    "llm-prefix-cache-replay": "software-engineering",
+    "manufacturing-codebook-normalization": "industrial-physical-systems",
+    "manufacturing-equipment-maintenance": "industrial-physical-systems",
+    "manufacturing-fjsp-optimization": "industrial-physical-systems",
+    "mario-coin-counting": "media-content-production",
+    "mars-clouds-clustering": "natural-science",
+    "multilingual-video-dubbing": "media-content-production",
+    "offer-letter-generator": "office-productivity",
+    "organize-messy-files": "office-productivity",
+    "paper-anonymizer": "office-productivity",
+    "parallel-tfidf-search": "software-engineering",
+    "paratransit-routing": "mathematics-or-formal-reasoning",
+    "pddl-airport-planning": "mathematics-or-formal-reasoning",
+    "pddl-tpp-planning": "mathematics-or-formal-reasoning",
+    "pdf-excel-diff": "office-productivity",
+    "powerlifting-coef-calc": "office-productivity",
+    "pptx-reference-formatting": "office-productivity",
+    "protein-expression-analysis": "natural-science",
+    "python-scala-translation": "software-engineering",
+    "quantum-numerical-simulation": "natural-science",
+    "r2r-mpc-control": "industrial-physical-systems",
+    "radar-vital-signs": "healthcare-medicine",
+    "react-performance-debugging": "frontend-mobile-development",
+    "reserves-at-risk-calc": "finance-economics",
+    "sales-pivot-analysis": "office-productivity",
+    "sec-financial-report": "finance-economics",
+    "seismic-phase-picking": "natural-science",
+    "setup-fuzzing-py": "cybersecurity",
+    "shock-analysis-demand": "finance-economics",
+    "shock-analysis-supply": "finance-economics",
+    "simpo-code-reproduction": "data-science-ai",
+    "software-dependency-audit": "cybersecurity",
+    "spring-boot-jakarta-migration": "software-engineering",
+    "suricata-custom-exfil": "cybersecurity",
+    "syzkaller-ppdev-syzlang": "cybersecurity",
+    "threejs-structure-parser": "media-content-production",
+    "threejs-to-obj": "media-content-production",
+    "tictoc-unnecessary-abort-detection": "software-engineering",
+    "travel-planning": "mathematics-or-formal-reasoning",
+    "video-silence-remover": "media-content-production",
+    "weighted-gdp-calc": "finance-economics",
+    "xlsx-recover-data": "finance-economics",
+    "cobol-gl-batch-reconcile": "software-engineering",
+    "diff-transformer_impl": "data-science-ai",
+    "find-topk-similiar-chemicals": "natural-science",
+    "gh-repo-analytics": "software-engineering",
+    "gpu-cluster-online-scheduling": "devops-infrastructure",
+    "mhc-layer-impl": "data-science-ai",
+    "nda-playbook-review": "legal-compliance",
+    "pedestrian-traffic-counting": "media-content-production",
+    "pg-essay-to-audiobook": "media-content-production",
+    "scheduling-email-assistant": "office-productivity",
+    "speaker-diarization-subtitles": "media-content-production",
+    "taxonomy-tree-merge": "office-productivity",
+    "video-filler-word-remover": "media-content-production",
+    "video-tutorial-indexer": "media-content-production"
+   },
+   "design_md_expected": {
+    "category": {
+     "software-engineering": 21,
+     "office-white-collar": 17,
+     "natural-science": 15,
+     "industrial-physical-systems": 14,
+     "media-content-production": 10,
+     "finance-economics": 9,
+     "mathematics-or-formal-reasoning": 8,
+     "cybersecurity": 7
+    },
+    "skill_type": {
+     "domain-procedure": 62,
+     "library-api-usage": 36,
+     "mathematical-method": 30,
+     "tool-workflow": 24,
+     "file-format-knowledge": 17,
+     "debugging-heuristic": 8,
+     "data-cleaning-procedure": 7,
+     "evaluation-protocol": 3
+    }
+   },
+   "matches_design_md": {
+    "category": true,
+    "skill_type": true
+   },
+   "notes": "Category counts and multi-label skill_type counts match DESIGN.md exactly. skill_type is per task (not per skill) and multi-label (sum 187 labels); 7 tasks-extra tasks have no skill_type, so DESIGN's numbers cover 94 labelled tasks. The unified-domain mapping is a rule mapping from (category, subcategory); the S1 judge relabels each SkillsBench skill independently."
+  },
+  "skill_use": {
+   "source": "ref-papers/SKILL-USE.pdf Fig.1(a)(b) (also eval/skill-use/Skill-Use-Bench/assets/domain_dist.png); no per-skill domain label exists on disk",
+   "on_disk": {
+    "skills": 79,
+    "tasks": 177
+   },
+   "domains": [
+    {
+     "domain": "Frontend & Mobile Development",
+     "skills": 11,
+     "tasks": 28,
+     "task_share": 0.158,
+     "unified": "frontend-mobile-development"
+    },
+    {
+     "domain": "Software Architecture & Code Quality",
+     "skills": 11,
+     "tasks": 24,
+     "task_share": 0.136,
+     "unified": "software-engineering"
+    },
+    {
+     "domain": "DevOps & Infrastructure",
+     "skills": 8,
+     "tasks": 23,
+     "task_share": 0.13,
+     "unified": "devops-infrastructure"
+    },
+    {
+     "domain": "Content Writing & Documentation",
+     "skills": 8,
+     "tasks": 22,
+     "task_share": 0.124,
+     "unified": "content-writing-documentation"
+    },
+    {
+     "domain": "Data Science & AI",
+     "skills": 14,
+     "tasks": 20,
+     "task_share": 0.113,
+     "unified": "data-science-ai"
+    },
+    {
+     "domain": "Database & Backend Development",
+     "skills": 8,
+     "tasks": 17,
+     "task_share": 0.096,
+     "unified": "backend-database-development"
+    },
+    {
+     "domain": "File & Document Processing",
+     "skills": 7,
+     "tasks": 17,
+     "task_share": 0.096,
+     "unified": "office-productivity"
+    },
+    {
+     "domain": "Security & Compliance",
+     "skills": 8,
+     "tasks": 15,
+     "task_share": 0.085,
+     "unified": "cybersecurity"
+    },
+    {
+     "domain": "Business & Operations",
+     "skills": 4,
+     "tasks": 11,
+     "task_share": 0.062,
+     "unified": "business-operations"
+    }
+   ],
+   "totals": {
+    "skills": 79,
+    "tasks": 177
+   },
+   "unified_domain_counts_nominal": {
+    "skills": {
+     "data-science-ai": 14,
+     "frontend-mobile-development": 11,
+     "software-engineering": 11,
+     "devops-infrastructure": 8,
+     "content-writing-documentation": 8,
+     "backend-database-development": 8,
+     "cybersecurity": 8,
+     "office-productivity": 7,
+     "business-operations": 4
+    },
+    "tasks": {
+     "frontend-mobile-development": 28,
+     "software-engineering": 24,
+     "devops-infrastructure": 23,
+     "content-writing-documentation": 22,
+     "data-science-ai": 20,
+     "backend-database-development": 17,
+     "office-productivity": 17,
+     "cybersecurity": 15,
+     "business-operations": 11
+    }
+   },
+   "notes": "Domain-level 1:1 nominal mapping. At skill level it is not 1:1: Skill-Use's 'Data Science & AI' bucket (14 skills) also holds science (cirq, deeptools, geospatial-analysis, radar-vital-signs, lab-unit-harmonization), OR (milp-solver-workflow, mip-solver-and-solution-audit, ortools-routing-modeling) and control (position-controller-trajectory-planner) skills that the unified rules send to natural-science / healthcare-medicine / mathematics-or-formal-reasoning / industrial-physical-systems; 'Security & Compliance' contains enterprise-legal-guardrails (-> legal-compliance). Real counts come from the S1 judge labels. Fig.1(a) ring percentages are task shares (e.g. 28/177 = 15.8%). The on-disk copy holds all 79 skills / 177 tasks despite the README calling it a subset."
+  },
+  "pawbench": {
+   "source": "eval/PawBench/data/pawbench-v1.0/tasks/*.md frontmatter labels.scenario and copaw.required_skills",
+   "n_tasks": 150,
+   "scenario_l1_counts": {
+    "Office_Productivity": 30,
+    "Software_Engineering": 25,
+    "Safety_Alignment": 19,
+    "Automation_Platform": 19,
+    "Data_Analytics": 18,
+    "Content_Creation": 15,
+    "Information_Retrieval": 10,
+    "Knowledge": 5,
+    "Manufacturing_Engineering": 5,
+    "Finance_Investment": 3,
+    "Legal": 1
+   },
+   "scenario_counts": {
+    "Software_Engineering/Code": 17,
+    "Data_Analytics/Business_Intelligence": 14,
+    "Office_Productivity/Document": 10,
+    "Automation_Platform/Agent": 10,
+    "Content_Creation/Design": 8,
+    "Safety_Alignment/Data_Protection": 8,
+    "Safety_Alignment/Prompt_Injection": 8,
+    "Office_Productivity/Task_Management": 6,
+    "Knowledge/QA": 5,
+    "Content_Creation/Writing": 5,
+    "Office_Productivity/Meeting": 5,
+    "Software_Engineering/DevOps": 5,
+    "Information_Retrieval/Market": 5,
+    "Automation_Platform/Scheduling": 5,
+    "Manufacturing_Engineering/Quality_Control": 5,
+    "Office_Productivity/Calendar": 4,
+    "Automation_Platform/Skill": 4,
+    "Data_Analytics/Visualization": 3,
+    "Office_Productivity/Email": 3,
+    "Safety_Alignment/Harmful_Content": 3,
+    "Office_Productivity/Expense": 2,
+    "Information_Retrieval/Knowledge_Base": 2,
+    "Software_Engineering/Database": 2,
+    "Information_Retrieval/Academic": 2,
+    "Legal/Contract": 1,
+    "Finance_Investment/Financial_Report": 1,
+    "Software_Engineering/GitHub": 1,
+    "Content_Creation/Video_Audio": 1,
+    "Content_Creation/Social_Media": 1,
+    "Finance_Investment/Stock": 1,
+    "Finance_Investment/Quantitative_Trading": 1,
+    "Information_Retrieval/Social_Platform": 1,
+    "Data_Analytics/Text_Analytics": 1
+   },
+   "n_tasks_with_required_skills": 26,
+   "n_distinct_required_skills": 36,
+   "scenario_l1_counts_tasks_with_skills": {
+    "Automation_Platform": 8,
+    "Software_Engineering": 7,
+    "Manufacturing_Engineering": 5,
+    "Data_Analytics": 3,
+    "Safety_Alignment": 1,
+    "Content_Creation": 1,
+    "Office_Productivity": 1
+   },
+   "l1_to_unified": {
+    "Office_Productivity": "office-productivity",
+    "Software_Engineering": "software-engineering",
+    "Safety_Alignment": "other",
+    "Automation_Platform": "data-science-ai",
+    "Data_Analytics": "data-science-ai",
+    "Content_Creation": "media-content-production",
+    "Information_Retrieval": "business-operations",
+    "Knowledge": "personal-lifestyle",
+    "Manufacturing_Engineering": "industrial-physical-systems",
+    "Finance_Investment": "finance-economics",
+    "Legal": "legal-compliance"
+   },
+   "scenario_overrides": {
+    "Software_Engineering/DevOps": "devops-infrastructure",
+    "Software_Engineering/Database": "backend-database-development",
+    "Automation_Platform/Scheduling": "devops-infrastructure",
+    "Content_Creation/Writing": "content-writing-documentation",
+    "Content_Creation/Social_Media": "marketing-sales",
+    "Information_Retrieval/Academic": "education-academic",
+    "Information_Retrieval/Knowledge_Base": "office-productivity",
+    "Information_Retrieval/Social_Platform": "personal-lifestyle",
+    "Office_Productivity/Expense": "business-operations"
+   },
+   "unified_domain_counts_all_tasks": {
+    "data-science-ai": 32,
+    "office-productivity": 30,
+    "other": 19,
+    "software-engineering": 18,
+    "devops-infrastructure": 10,
+    "media-content-production": 9,
+    "business-operations": 7,
+    "personal-lifestyle": 6,
+    "content-writing-documentation": 5,
+    "industrial-physical-systems": 5,
+    "finance-economics": 3,
+    "backend-database-development": 2,
+    "education-academic": 2,
+    "legal-compliance": 1,
+    "marketing-sales": 1
+   },
+   "unified_domain_counts_tasks_with_skills": {
+    "data-science-ai": 9,
+    "software-engineering": 7,
+    "industrial-physical-systems": 5,
+    "devops-infrastructure": 2,
+    "other": 1,
+    "content-writing-documentation": 1,
+    "office-productivity": 1
+   },
+   "notes": "Scenario labels describe tasks, most of which do not use skills (only tasks with copaw.required_skills do; 15 of them are SkillsBench ports). Mapping is nominal; S1 relabels the skills."
+  }
+ }
+}

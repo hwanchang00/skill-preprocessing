@@ -1,0 +1,7 @@
+{"kind": "chat",
+ "base_url": "http://127.0.0.1:8041/v1",
+ "model": "deepseek-v4.1-flash",
+ "api_key": "EMPTY",
+ "sampling": {"temperature": 1.0, "top_p": 1.0},
+ "thinking_on": {"chat_template_kwargs": {"thinking": true, "reasoning_effort": "high"}},
+ "thinking_off": {"chat_template_kwargs": {"thinking": false}}}
