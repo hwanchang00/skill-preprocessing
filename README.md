@@ -273,3 +273,21 @@ registry(skills.sh audit, ClawHub scan)가 주던 판정이 GitSkills에는 없�
 - 라이선스: repo의 55%가 라이선스 표시가 없다. `license_class = unknown`으로 남긴다.
 - 대형 mirror repo(한 owner가 3만 개)는 owner 상한 100으로만 줄인다.
 - `INT_MISSING_REF`는 데이터셋이 파일을 안 담아서 생길 수도 있다. `excluded.jsonl`에 `maybe_ingest_artifact`로 표시한다.
+
+## 7. 전처리 작업 폴더 백업
+
+2026년 12월 30일에 작업 폴더를 [HwanChang0106/upstage-data의 `archives/skill-preprocessing.tar.zst`](https://huggingface.co/datasets/HwanChang0106/upstage-data/blob/da3692e01fcfac2345fd70a0fcee87f7fa173c41/archives/skill-preprocessing.tar.zst)에 보관했다. 비공개 데이터셋이므로 읽기 권한이 있는 Hugging Face 계정으로 로그인해야 한다.
+
+코드와 실행 설정, GitSkills 분해 결과, 12월 9일 Skills.sh·ClawHub 수집 원본, 후보 선정 및 제외 사유, 단계별 중간 결과와 로그가 들어 있다. 당시 내려받은 데이터도 포함한다. 작업 폴더 최상위의 `.venv/`와 `.env`는 제외했다.
+
+압축 파일은 8,248,217,095바이트다. 아래 명령은 백업 시점의 파일을 내려받고 SHA-256이 일치하면 새 폴더에 압축을 푼다. Linux에서 `hf`, GNU tar, zstd가 필요하다.
+
+```bash
+set -e
+hf download HwanChang0106/upstage-data archives/skill-preprocessing.tar.zst --repo-type dataset --revision da3692e01fcfac2345fd70a0fcee87f7fa173c41 --local-dir .
+echo '24ef817d4ecc6846494a1ab5ab9df00cd53495745c55055d5ea4da1492ec7909  archives/skill-preprocessing.tar.zst' | sha256sum -c -
+mkdir restored-skill-preprocessing
+tar --zstd -xf archives/skill-preprocessing.tar.zst -C restored-skill-preprocessing
+```
+
+복원한 작업 폴더는 `restored-skill-preprocessing/skill-preprocessing/`이다. 실행 전 가상환경과 인증 정보를 다시 설정하고 서버 주소 및 데이터 경로를 확인한다.
